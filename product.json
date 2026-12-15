@@ -1,0 +1,33 @@
+{
+  "name": "Join Toll",
+  "slug": "join-toll",
+  "job": "Rehearse joins on uneven exports and attribute every lost row and inflated total to the keys responsible.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A dashboard analyst joins two orders worth 10 and 20 to two tags. Revenue becomes 60 instead of 30. A missing order for 5 could conceal part of that inflation.",
+  "tables": {
+    "orders": "id identifies a unique row, key is the join value, amount is a signed numeric measure.",
+    "tags": "key matches orders and tag names the right-side occurrence. Repeated entries count separately."
+  },
+  "method": "Index tags by exact key. For each order compute joined row count, original and repeated measures, dropped value and extra copies. Aggregate by key including right-only keys. Allocate each matched amount equally across matching tags for a separate additive view.",
+  "handoff": "Check the summary and per-key ledger. Review unmatched tags and use the allocation to test additive reporting before removing duplicate labels and rerunning.",
+  "limits": "Equal shares are hypothetical. Use common units and nonempty textual keys. Ordinary floating point is unsuitable for exact settlements.",
+  "checks": "Two tags double 30 to 60. An untagged 5 contributes zero to the inner join. A tag without orders remains visible.",
+  "pilot": "Compare time to locate the first double count with a hand-built pivot on a historical export.",
+  "review": {
+    "change": "A post-repair count separates single-match orders, missing mappings and genuine multiple memberships. Overall amounts now retain small signed balances across large offsetting keys.",
+    "guide": "Use repairedTotals to reconcile the number of input orders before allocating any multi-label totals.",
+    "test": "When both R tags are East, two orders have one effective match and the unmatched Z order still needs a decision.",
+    "limit": "The totals count orders once even when several distinct labels remain."
+  },
+  "upgrade": {
+    "table": "membershipRepair",
+    "title": "Separate duplicate tags from real memberships",
+    "guide": "Inspect removed and stillRepeated. Then open labelWeights to compare splitting the total by raw rows or by distinct labels before changing the mapping.",
+    "example": "Adding one more East row for R leaves two labels. Its equal-label allocation is 15, versus 20 when every row gets a share.",
+    "change": "Added an exact membership repair rehearsal and a comparison of both allocation rules.",
+    "limit": "Matching is literal. Equal shares are a policy choice and do not determine true attribution."
+  },
+  "tip": "Check unmatched orders and extra copies alongside amounts. Positive and negative amounts can cancel even when the join drops or repeats records."
+}

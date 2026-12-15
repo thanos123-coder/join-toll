@@ -1,0 +1,19 @@
+{
+  "name": "join-toll",
+  "version": "0.2.0",
+  "description": "Rehearse joins on uneven exports and attribute every lost row and inflated total to the keys responsible.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "join-toll": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

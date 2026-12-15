@@ -1,0 +1,49 @@
+{
+  "title": "Correct the Retail join key",
+  "note": "Reassign Retail from R to Z. Each of the three orders now matches once, preserving all 35 units without duplicates or losses.",
+  "input": {
+    "orders": [
+      {
+        "id": "A",
+        "key": "R",
+        "amount": 10
+      },
+      {
+        "id": "B",
+        "key": "R",
+        "amount": 20
+      },
+      {
+        "id": "C",
+        "key": "Z",
+        "amount": 5
+      }
+    ],
+    "tags": [
+      {
+        "key": "R",
+        "tag": "East"
+      },
+      {
+        "key": "Z",
+        "tag": "Retail"
+      },
+      {
+        "key": "H",
+        "tag": "Old"
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "rows": 3,
+      "unmatchedOrders": 0,
+      "extraCopies": 0,
+      "original": 35,
+      "joined": 35,
+      "lost": 0,
+      "extra": 0
+    }
+  ]
+}
